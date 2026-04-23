@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Blank Project</title><meta name="title" content="Blank Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <title>Mini Social App</title>
+  <style>
+    body {
+      font-family: Times New Roman;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    .post-box {
+      margin: 20px auto;
+      width: 300px;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px;
+      width: 100%;
+      background: #22c55e;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #1e293b;
+      margin: 10px auto;
+      padding: 15px;
+      width: 300px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .like {
+      cursor: pointer;
+      color: #f87171;
+    }
+  </style>
+
+
+
+<h1>Philomaths clone</h1>
+
+<div class="post-box">
+  <input type="text" id="name" placeholder="Your name">
+  <textarea id="content" placeholder="What's on your mind?"></textarea>
+  <button onclick="addPost()">Post</button>
+</div>
+
+<div id="feed"></div>
+
+<script>
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+function save() {
+  localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+function addPost() {
+  let name = document.getElementById("name").value;
+  let content = document.getElementById("content").value;
+
+  if (!name || !content) return;
+
+  posts.unshift({
+    name: name,
+    content: content,
+    likes: 0
+  });
+
+  save();
+  render();
+}
+
+function likePost(index) {
+  posts[index].likes++;
+  save();
+  render();
+}
+
+function deletePost(index) {
+  posts.splice(index, 1);
+  save();
+  render();
+}
+
+function render() {
+  let feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  posts.forEach((post, index) => {
+    feed.innerHTML += `
+      <div class="card">
+        <h3>${post.name}</h3>
+        <p>${post.content}</p>
+        <div class="actions">
+          <span class="like" onclick="likePost(${index})">❤️ ${post.likes}</span>
+          <span onclick="deletePost(${index})">🗑️</span>
+        </div>
+      </div>
+    `;
+  });
+}
+
+render();
+</script>
+
+
+<script src="./script.js"></script></body></html>

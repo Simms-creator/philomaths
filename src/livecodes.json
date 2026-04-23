@@ -1,0 +1,32 @@
+{
+  "title": "Blank Project",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "markup",
+  "markup": {
+    "language": "html",
+    "content": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Mini Social App</title>\n  <style>\n    body {\n      font-family: Times New Roman;\n      background: #0f172a;\n      color: white;\n      text-align: center;\n    }\n\n    .post-box {\n      margin: 20px auto;\n      width: 300px;\n    }\n\n    input, textarea {\n      width: 100%;\n      margin: 10px 0;\n      padding: 10px;\n      border-radius: 5px;\n      border: none;\n    }\n\n    button {\n      padding: 10px;\n      width: 100%;\n      background: #22c55e;\n      border: none;\n      color: white;\n      cursor: pointer;\n    }\n\n    .card {\n      background: #1e293b;\n      margin: 10px auto;\n      padding: 15px;\n      width: 300px;\n      border-radius: 10px;\n      text-align: left;\n    }\n\n    .actions {\n      margin-top: 10px;\n      display: flex;\n      justify-content: space-between;\n    }\n\n    .like {\n      cursor: pointer;\n      color: #f87171;\n    }\n  </style>\n</head>\n<body>\n\n<h1>Philomaths clone</h1>\n\n<div class=\"post-box\">\n  <input type=\"text\" id=\"name\" placeholder=\"Your name\">\n  <textarea id=\"content\" placeholder=\"What's on your mind?\"></textarea>\n  <button onclick=\"addPost()\">Post</button>\n</div>\n\n<div id=\"feed\"></div>\n\n<script>\nlet posts = JSON.parse(localStorage.getItem(\"posts\")) || [];\n\nfunction save() {\n  localStorage.setItem(\"posts\", JSON.stringify(posts));\n}\n\nfunction addPost() {\n  let name = document.getElementById(\"name\").value;\n  let content = document.getElementById(\"content\").value;\n\n  if (!name || !content) return;\n\n  posts.unshift({\n    name: name,\n    content: content,\n    likes: 0\n  });\n\n  save();\n  render();\n}\n\nfunction likePost(index) {\n  posts[index].likes++;\n  save();\n  render();\n}\n\nfunction deletePost(index) {\n  posts.splice(index, 1);\n  save();\n  render();\n}\n\nfunction render() {\n  let feed = document.getElementById(\"feed\");\n  feed.innerHTML = \"\";\n\n  posts.forEach((post, index) => {\n    feed.innerHTML += `\n      <div class=\"card\">\n        <h3>${post.name}</h3>\n        <p>${post.content}</p>\n        <div class=\"actions\">\n          <span class=\"like\" onclick=\"likePost(${index})\">❤️ ${post.likes}</span>\n          <span onclick=\"deletePost(${index})\">🗑️</span>\n        </div>\n      </div>\n    `;\n  });\n}\n\nrender();\n</script>\n\n</body>\n</html>"
+  },
+  "style": {
+    "language": "css",
+    "content": ""
+  },
+  "script": {
+    "language": "javascript",
+    "content": ""
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "48"
+}
